@@ -125,3 +125,6 @@ Thumbs.db
 # Agent customizations & plugins
 .agents/
 
+
+# Local pre-commit config
+.pre-commit-config.yaml
