@@ -7,17 +7,18 @@ interface TableRowsProps {
 
 const [NAME, OCCUPATION, AGE] = ['name', 'occupation', 'age'] as const
 const ASC = 'Asc', DESC = 'Desc';
+type SortOrder = typeof ASC | typeof DESC
+type SortableKey = Exclude<keyof User, 'id'>
 
 function TableRows({ data }: TableRowsProps) {
 
-    type SortOrder = typeof ASC | typeof DESC
-    type SortableKey = Exclude<keyof User, 'id'>
+
     const [sortCol, setSortCol] = useState<SortableKey | null>(null)
-    const [sortOrder, setSordOrder] = useState<SortOrder | null>(null)
+    const [sortOrder, setSordOrder] = useState<SortOrder>(ASC)
     const rows = useMemo(() => {
-        if (!sortCol || !sortOrder) return data
+        if (!sortCol) return data
         const dir = sortOrder === ASC ? 1 : -1
-        const sorted = [...data].sort((a, b) => {
+        return [...data].sort((a, b) => {
             const x = a[sortCol]
             const y = b[sortCol]
             const res = typeof x === 'number' && typeof y === 'number'
@@ -25,15 +26,10 @@ function TableRows({ data }: TableRowsProps) {
                 : String(x).localeCompare(String(y))
             return res * dir
         })
-        return sorted
     }, [data, sortCol, sortOrder])
 
     function sortBy(sortKey: SortableKey) {
-        if (!sortOrder || sortOrder == DESC || sortCol != sortKey) {
-            setSordOrder(ASC)
-        } else {
-            setSordOrder( DESC)
-        }
+        setSordOrder(sortKey === sortCol && sortOrder === ASC ? DESC : ASC)
         setSortCol(sortKey)
     }
 
