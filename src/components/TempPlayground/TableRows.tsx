@@ -38,10 +38,10 @@ function TableRows({ data }: TableRowsProps) {
             <caption>Users</caption>
             <thead>
                 <tr>
-                    <th scope="col" onClick={() => sortBy(NAME)}>Name</th>
-                    <th scope="col" onClick={() => sortBy(AGE)}>Age</th>
-                    <th scope="col" onClick={() => sortBy(OCCUPATION
-                    )}>Occupation</th>
+                    <th scope="col"><button type="button" onClick={() => sortBy(NAME)}>Name</button></th>
+                    <th scope="col" ><button type="button" onClick={() => sortBy(AGE)}>Age</button></th>
+                    <th scope="col" ><button type="button" onClick={() => sortBy(OCCUPATION
+                    )}>Occupation</button></th>
                 </tr>
             </thead>
             <tbody>
