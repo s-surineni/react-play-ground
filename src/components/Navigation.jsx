@@ -259,6 +259,11 @@ const Navigation = () => {
       description: "useLayoutEffect vs useEffect",
     },
     {
+      path: "/data-table-2",
+      label: "Data table 2",
+      description: "Sortable users table (TableRows)",
+    },
+    {
       path: "/todo",
       label: "To-Do List",
       description: "Accessible task list with live announcements",
