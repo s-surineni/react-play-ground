@@ -5,10 +5,15 @@ interface TableRowsProps {
     data: User[]
 }
 
-const [NAME, OCCUPATION, AGE] = ['name', 'occupation', 'age'] as const
+
 const ASC = 'Asc', DESC = 'Desc';
 type SortOrder = typeof ASC | typeof DESC
 type SortableKey = Exclude<keyof User, 'id'>
+const COLUMNS: {key: SortableKey, label: string}[] = [
+  {key: 'name', label: 'Name'},
+  {key: 'age', label: 'Age'},
+  {key: 'occupation', label: 'Occupation'}
+]
 
 function TableRows({ data }: TableRowsProps) {
 
@@ -37,11 +42,8 @@ function TableRows({ data }: TableRowsProps) {
         <table>
             <caption>Users</caption>
             <thead>
-                <tr>
-                    <th scope="col"><button type="button" onClick={() => sortBy(NAME)}>Name</button></th>
-                    <th scope="col" ><button type="button" onClick={() => sortBy(AGE)}>Age</button></th>
-                    <th scope="col" ><button type="button" onClick={() => sortBy(OCCUPATION
-                    )}>Occupation</button></th>
+              <tr>
+                {COLUMNS.map(aCol => <th scope="col"><button type="button" onClick={() => sortBy(aCol.key)}>{aCol.label}</button></th>)}
                 </tr>
             </thead>
             <tbody>
