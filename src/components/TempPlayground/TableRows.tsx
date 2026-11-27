@@ -43,22 +43,22 @@ function TableRows({ data }: TableRowsProps) {
             <caption>Users</caption>
             <thead>
               <tr>
-                {COLUMNS.map(aCol => <th scope="col"><button type="button" onClick={() => sortBy(aCol.key)}>{aCol.label}</button></th>)}
+                {COLUMNS.map(aCol => {
+                  const isActiveCol = aCol.key == sortCol
+                  const ariaSort = isActiveCol? sortOrder === ASC? 'ascending': 'descending': 'none'
+                  return <th key={aCol.key} scope="col" aria-sort={ariaSort}><button type="button" onClick={() => sortBy(aCol.key)}>{aCol.label}
+                                                                               <span aria-hidden="true">{isActiveCol? sortOrder==ASC?' ▲' : ' ▼':''}</span></button></th>})}
                 </tr>
             </thead>
             <tbody>
                 {data.length === 0 ? (
                     <tr>
-                        <td colSpan={3}>No users found</td>
+                        <td colSpan={COLUMNS.length}>No users found</td>
                     </tr>
                 ) : (
-                    rows.map(({ id, name, age, occupation }) => (
-                        <tr key={id}>
-                            <td>{name}</td>
-                            <td>{age}</td>
-                            <td>{occupation}</td>
-                        </tr>
-                    ))
+                  rows.map(aRow => {
+                    return <tr key={aRow.id}> {COLUMNS.map(aCol => <td key={aCol.key}>{aRow[aCol.key]}</td>)}</tr>
+                  })
                 )}
             </tbody>
         </table>
