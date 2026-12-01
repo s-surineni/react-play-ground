@@ -35,9 +35,9 @@ function TableRows({ data }: TableRowsProps) {
             <caption>Users</caption>
             <thead>
                 <tr>
-                    <th scope="col" onClick={() => sortBy('name')}>Name</th>
+                    <th scope="col" onClick={() => sortBy(NAME)}>Name</th>
                     <th scope="col" onClick={()=> sortBy(AGE)}>Age</th>
-            <th scope="col" onClick={()=>sortBy(OCCUPATION
+                    <th scope="col" onClick={()=>sortBy(OCCUPATION
 )}>Occupation</th>
                 </tr>
             </thead>
