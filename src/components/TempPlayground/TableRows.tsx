@@ -1,59 +1,64 @@
 import { useMemo, useState } from "react"
-import type {User} from './types.ts'
+import type { User } from './types.ts'
 
 interface TableRowsProps {
     data: User[]
 }
 
+
+const ASC = 'Asc', DESC = 'Desc';
+type SortOrder = typeof ASC | typeof DESC
+type SortableKey = Exclude<keyof User, 'id'>
+const COLUMNS: {key: SortableKey, label: string}[] = [
+  {key: 'name', label: 'Name'},
+  {key: 'age', label: 'Age'},
+  {key: 'occupation', label: 'Occupation'}
+]
+
 function TableRows({ data }: TableRowsProps) {
-    const [NAME, OCCUPATION, AGE] = ['name', 'occupation', 'age'] as const
-    const ASC = 'Asc' , DESC ='Desc';
-    type SortOrder = typeof ASC | typeof DESC
-    const [sortCol, setSortCol] = useState<keyof User | null>(null)
-    const [sortOrder, setSordOrder] = useState<SortOrder | null>(null)
+
+
+    const [sortCol, setSortCol] = useState<SortableKey | null>(null)
+    const [sortOrder, setSordOrder] = useState<SortOrder>(ASC)
     const rows = useMemo(() => {
-        if (!sortCol || !sortOrder) return data
-        const sorted = [...data].sort((a, b) => {
+        if (!sortCol) return data
+        const dir = sortOrder === ASC ? 1 : -1
+        return [...data].sort((a, b) => {
             const x = a[sortCol]
             const y = b[sortCol]
-            return typeof x === 'number' && typeof y === 'number'
+            const res = typeof x === 'number' && typeof y === 'number'
                 ? x - y
                 : String(x).localeCompare(String(y))
+            return res * dir
         })
-        return sortOrder === DESC ? sorted.reverse() : sorted
-    }, [data, sortCol, sortOrder, DESC])
-    function  sortBy(sortKey: Exclude<keyof User, 'id'>) {
-                    setSortCol(sortKey)        
-                if (!sortOrder || sortOrder == DESC) {
-                    setSordOrder(ASC)
-                } else {
-                    setSordOrder(DESC)
-                }
+    }, [data, sortCol, sortOrder])
+
+    function sortBy(sortKey: SortableKey) {
+        setSordOrder(sortKey === sortCol && sortOrder === ASC ? DESC : ASC)
+        setSortCol(sortKey)
     }
+
     return (
         <table>
             <caption>Users</caption>
             <thead>
-                <tr>
-                    <th scope="col" onClick={() => sortBy(NAME)}>Name</th>
-                    <th scope="col" onClick={()=> sortBy(AGE)}>Age</th>
-                    <th scope="col" onClick={()=>sortBy(OCCUPATION
-)}>Occupation</th>
+              <tr>
+                {COLUMNS.map(aCol => {
+                  const isActiveCol = aCol.key == sortCol
+                  const ariaSort = isActiveCol? sortOrder === ASC? 'ascending': 'descending': 'none'
+                  return <th key={aCol.key} scope="col" aria-sort={ariaSort}><button type="button" onClick={() => sortBy(aCol.key)}>{aCol.label}
+                                                                               <span aria-hidden="true">{isActiveCol? sortOrder==ASC?' ▲' : ' ▼':''}</span></button></th>})}
                 </tr>
             </thead>
             <tbody>
                 {data.length === 0 ? (
                     <tr>
-                        <td colSpan={3}>No users found</td>
+                        <td colSpan={COLUMNS.length}>No users found</td>
                     </tr>
                 ) : (
-                    rows.map(({ id, name, age, occupation }) => (
-                        <tr key={id}>
-                            <td>{name}</td>
-                            <td>{age}</td>
-                            <td>{occupation}</td>
-                        </tr>
-                    ))
+                  rows.map(aRow => {
+                    return <tr key={aRow.id}> {COLUMNS.map(aCol => <td key={aCol.key}>{aRow[aCol.key]}</td>)}</tr>
+                  })
                 )}
             </tbody>
         </table>

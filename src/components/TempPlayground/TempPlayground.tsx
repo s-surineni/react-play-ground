@@ -1,7 +1,7 @@
-import DataTable from './DataTable';
+import DataTable2 from '../DataTable2';
 function TempPlayground(){
   return <>
-    <DataTable />
+    <DataTable2 />
   </>;
 }
 
