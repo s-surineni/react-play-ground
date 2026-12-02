@@ -33,7 +33,7 @@ import ProgressBarDemo from "./components/ProgressBarDemo";
 import ProgressBar2 from "./components/ProgressBar2/ProgressBar2";
 import CommentSection from "./components/CommentSection/CommentSection";
 import HolyGrail from "./components/HolyGrail/HolyGrail";
-import TempPlayground from "./components/TempPlayground/TempPlayground";
+import JokeApiUseEffect from "./components/basicExamples/JokeApiUseEffect";
 import Tweet from "./Tweet/Tweet";
 import TweetList from "./Tweet/TweetList";
 import FileExplorerDemo from "./components/FileExplorer/FileExplorerDemo";
@@ -100,7 +100,7 @@ function App() {
             <Route path="/tweet" element={<Tweet />} />
             <Route path="/tweets" element={<TweetList />} />
             <Route path="/hello-world" element={<HelloWorld />} />
-            <Route path="/temp-playground" element={<TempPlayground />} />
+            <Route path="/joke-api-use-effect" element={<JokeApiUseEffect />} />
             <Route path="/file-explorer" element={<FileExplorerDemo />} />
             <Route path="/file-explorer-normalized" element={<FileExplorerNormalized />} />
             <Route path="/poll-app" element={<PollApp />} />
