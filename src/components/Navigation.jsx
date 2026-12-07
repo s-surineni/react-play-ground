@@ -268,6 +268,11 @@ const Navigation = () => {
       label: "To-Do List",
       description: "Accessible task list with live announcements",
     },
+    {
+      path: "/temp-playground",
+      label: "Temp Playground",
+      description: "Temporary playground component",
+    },
   ];
 
   return (
