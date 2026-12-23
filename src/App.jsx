@@ -51,6 +51,7 @@ import DataTable from "./components/DataTable/DataTable";
 import DataTable2 from "./components/DataTable2";
 import Todo from "./components/ToDo/ToDo";
 import TempPlayground from "./components/TempPlayground/TempPlayground";
+import ClosureDemo from "./components/ClosureDemo";
 
 function App() {
   return (
@@ -124,6 +125,7 @@ function App() {
             <Route path="/data-table-2" element={<DataTable2 />} />
             <Route path="/todo" element={<Todo />} />
             <Route path="/temp-playground" element={<TempPlayground />} />
+            <Route path="/closure-demo" element={<ClosureDemo />} />
           </Routes>
         </main>
       </div>

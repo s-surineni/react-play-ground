@@ -273,6 +273,11 @@ const Navigation = () => {
       label: "Temp Playground",
       description: "Temporary playground component",
     },
+    {
+      path: "/closure-demo",
+      label: "Closure demo",
+      description: "Stale closure vs functional setState",
+    },
   ];
 
   return (
